@@ -34,7 +34,8 @@ public:
     double determiant;
     determiant = a*d - b*c;
     if(determiant == 0){
-        printf("Can't define inverse for this matrix.");
+        cout << "Can't define inverse for this matrix." << endl;
+        exit(1);
     }else{
         m.a = d / determiant;
         m.b = -b / determiant;
