@@ -11,10 +11,10 @@ int main(void){
 
     while(getline(ist,line)){
         int space_num = line.find(" ");
-        string p1 = line.substr(0, space_num);
-        string p2 = line.substr(space_num + 1);
-        name2matches[p1]++;
-        name2matches[p2]++;
+        string protein1 = line.substr(0, space_num);
+        string protein2 = line.substr(space_num + 1);
+        name2matches[protein1]++;
+        name2matches[protein2]++;
     }
     string max_protein = " ";
     int max_matches = -1;

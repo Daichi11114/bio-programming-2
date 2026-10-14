@@ -22,17 +22,14 @@ int main(void){
         "TTAACCGA"
     };
 
-    //GC contentが50%以上の配列をhigh_gc_sequencesに格納する。
     vector<string> high_gc_sequences; 
     
-    //この部分を適切に実装せよ。
     for(int i=0; i < sequences.size(); i++){
         if(CalcGCContent(sequences[i]) >= 50){
             high_gc_sequences.push_back(sequences[i]);
         }
     }
 
-    //結果の出力
     cout << "GC含量が50%以上の配列：" << endl;
     for(int i = 0; i < high_gc_sequences.size();i++){
         cout << high_gc_sequences[i] << endl;
