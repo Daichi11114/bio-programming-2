@@ -21,7 +21,6 @@ int main(void){
         "CCCGGGTT",
         "TTAACCGA"
     };
-
     vector<string> high_gc_sequences; 
     
     for(int i=0; i < sequences.size(); i++){
