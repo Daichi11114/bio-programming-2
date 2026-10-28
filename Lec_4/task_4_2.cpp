@@ -1,5 +1,4 @@
 #include "image.hpp"
-#include <vector>
 
 typedef unsigned char uchar;
 
@@ -23,15 +22,15 @@ int main(void){
     int omega1 = 0;
     int omega2 = 0;
     int omega_total = 0;
-    int m1 = 0;
-    int m2 = 0;
+    double m1 = 0;
+    double m2 = 0;
     int t = 0;
     for(int i=0; i < 256;i++){
         total += i*array[i];
         omega_total += array[i];
     }
-    int mt = total / sample.w*sample.h;
-    double sigma = -1;
+    double mt = total / (sample.w*sample.h);
+    double sigma;
     double max_sigma = -1;
     int best_t;
     
@@ -42,7 +41,7 @@ int main(void){
         T_total = total - t_total;
         m1 = t_total/omega1;
         m2 = T_total/omega2;
-        sigma = (omega1*(m1 - mt)*(m1 - mt) + omega2*(m2 - mt)*(m2 - mt)) / total;
+        sigma = (omega1*(m1 - mt)*(m1 - mt) + omega2*(m2 - mt)*(m2 - mt)) / omega_total;
         if(sigma > max_sigma){
             max_sigma = sigma;
             best_t = t;
