@@ -1,0 +1,1 @@
+select * from gene where chrom = '17' order by start_pos
